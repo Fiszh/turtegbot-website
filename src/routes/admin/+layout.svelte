@@ -1,25 +1,8 @@
 <script lang="ts">
-	import type { User } from '$lib/API/Models/Users';
 	import { onMount } from 'svelte';
-	import { myUser } from '$lib/stores/userStore';
 	import SideBar from '$components/admin/SideBar.svelte';
-	import { error } from '@sveltejs/kit';
-	import { hasAnyInNamespace } from '$lib/stores/permissions.js';
 
 	let { data, children } = $props();
-
-	let me: User | null = $state(null);
-
-	myUser.subscribe((value) => {
-		if (value) {
-			me = value;
-		}
-
-		if (!me || (!$hasAnyInNamespace('moderation') && !$hasAnyInNamespace('admin'))) {
-			console.log('Access denied: insufficient permissions');
-			error(404, 'fake_notfound');
-		}
-	});
 
 	onMount(async () => {
 		console.log('Admin layout mounted');
@@ -31,7 +14,7 @@
 </svelte:head>
 
 <section class="user-layout">
-	<SideBar {me} />
+	<SideBar />
 	<section class="user-content">
 		{@render children?.()}
 	</section>
