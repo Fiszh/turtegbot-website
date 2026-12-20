@@ -6,7 +6,6 @@
 	import LoadingIndicator from '$components/LoadingIndicator.svelte';
 	import { GetMe } from '$lib/API/Users';
 	import type { User } from '$lib/API/Models/Users';
-	import Error from '../../../+error.svelte';
 
 	let success: boolean = false;
 	let error: string = '';
