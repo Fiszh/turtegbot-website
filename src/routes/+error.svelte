@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { myUser } from '$lib/stores/userStore';
-	import { onMount } from 'svelte';
+	import { myUser, authInitialized } from '$lib/stores/userStore';
+	import { hasAnyInNamespace } from '$lib/stores/permissions';
 
 	const emoteUrls = [
 		'https://cdn.7tv.app/emote/01GQ637BD800023EFT95G0MECC/4x.avif',
@@ -17,24 +17,23 @@
 		'https://cdn.7tv.app/emote/01GWSGBQ7R0008X0SB6ANMACKG/4x.avif'
 	];
 
-	let title = page.error?.message ?? 'Error';
-	let status = page.status ?? 500;
-	let randomEmoteUrl = emoteUrls[Math.floor(Math.random() * emoteUrls.length)];
+	let title = $state(page.error?.message ?? 'Error');
+	let status = $state(page.status ?? 500);
+	let randomEmoteUrl = $state(emoteUrls[Math.floor(Math.random() * emoteUrls.length)]);
 
 	if (page.error?.message == 'fake_notfound') {
 		title = 'Not Found';
 		status = 404;
 	}
 
-	myUser.subscribe((value) => {
-		if (value && window && location && page.error?.message.startsWith('fake_')) {
-			goto(location.href);
-		}
-	});
-
-	onMount(() => {
-		if ($myUser && window && location && page.error?.message.startsWith('fake_')) {
-			goto(location.href);
+	$effect(() => {
+		if (
+			$authInitialized &&
+			$myUser &&
+			($hasAnyInNamespace('moderation') || $hasAnyInNamespace('admin')) &&
+			page.error?.message.startsWith('fake_')
+		) {
+			void goto(location.href, { invalidateAll: true });
 		}
 	});
 </script>

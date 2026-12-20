@@ -153,7 +153,7 @@
 		if (currentHash) {
 			const categoryName = currentHash.substring(1);
 			const key = Object.keys(categoryMeta).find(
-				(x) => x.toLowerCase() === categoryName.toLowerCase()
+				(x) => x.toLowerCase().replace(/\s+/g, '') === categoryName.toLowerCase()
 			);
 			if (key) selectedCategory = key;
 		}

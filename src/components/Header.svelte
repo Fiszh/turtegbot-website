@@ -8,7 +8,7 @@
 
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { myUser } from '$lib/stores/userStore';
+	import { authInitialized, myUser } from '$lib/stores/userStore';
 	import UserSearch from './users/UserSearch.svelte';
 	import { List, UserList } from 'phosphor-svelte';
 	import MobileNav from './MobileNav.svelte';
@@ -26,18 +26,26 @@
 	onMount(async () => {
 		console.log('Header component mounted');
 
-		const token = localStorage.getItem('turteg-token');
+		try {
+			const token = localStorage.getItem('turteg-token');
 
-		if (token) {
-			user = await GetMe();
-			myUser.set(user);
-			console.log('User fetched:', user);
-			let perms = await GetMyPermissions();
-			myPermissions.set(perms);
-			console.log('User permissions fetched:', perms);
+			if (token) {
+				user = await GetMe();
+				myUser.set(user);
+				console.log('User fetched:', user);
+				const perms = await GetMyPermissions();
+				myPermissions.set(perms);
+				console.log('User permissions fetched:', perms);
+			}
+		} catch (cause) {
+			console.error('Failed to initialize user session:', cause);
+			user = null;
+			myUser.set(null);
+			myPermissions.set([]);
+		} finally {
+			authInitialized.set(true);
+			if (!page.route.id?.startsWith('/auth/')) isLoaded = true;
 		}
-
-		if (!page.route.id?.startsWith('/auth/')) isLoaded = true;
 	});
 </script>
 
