@@ -38,15 +38,16 @@
 		you authorize the Service to perform actions on your behalf strictly within the features you configure.
 	</p>
 	<p>
-		<b>Custom Webhooks:</b> You are responsible for keeping your custom incoming webhook identifiers confidential.
-		Any messages or triggers sent using your webhook identifier are treated as authorized by you.
+		<b>Custom Webhooks:</b> You are responsible for keeping your custom incoming webhook identifiers
+		confidential. Any messages or triggers sent using your webhook identifier are treated as authorized
+		by you.
 	</p>
 
 	<h2>4. User Content, Media Requests & Responsibility</h2>
 	<p>
 		<b>User Responsibility:</b> Broadcasters, channel moderators, and end users are solely responsible
-		for all text, commands, webhook payloads, links, and media (including YouTube videos) submitted, queued,
-		or displayed through TurtegBot.
+		for all text, commands, webhook payloads, links, and media (including YouTube videos) submitted,
+		queued, or displayed through TurtegBot.
 	</p>
 	<p>
 		<b>Copyright & DMCA:</b> TurtegBot acts solely as a technical pass-through tool for media request

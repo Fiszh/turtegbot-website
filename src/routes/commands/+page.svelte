@@ -49,7 +49,8 @@
 			icon: { type: 'img', value: ModeratorIcon }
 		},
 		'XMAS Event': {
-			description: 'Seasonal XMAS event commands. You can receive a free cosmetic for gifting someone 10 times!',
+			description:
+				'Seasonal XMAS event commands. You can receive a free cosmetic for gifting someone 10 times!',
 			icon: { type: 'emoji', value: '❄️' }
 		},
 		Turtles: {

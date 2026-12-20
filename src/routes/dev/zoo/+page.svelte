@@ -330,12 +330,15 @@
 		>
 	</section>
 
-    <section class="panel">
-        <h1>User Component</h1>
-        <UserComponent userId={1} username="Xslash58" />
-        <UserComponent userId={selectedUser?.ID || 0} username={selectedUser?.profile.display_name || 'Unknown'} />
-        <UserComponent userId={selectedUser?.ID || 0} />
-    </section>
+	<section class="panel">
+		<h1>User Component</h1>
+		<UserComponent userId={1} username="Xslash58" />
+		<UserComponent
+			userId={selectedUser?.ID || 0}
+			username={selectedUser?.profile.display_name || 'Unknown'}
+		/>
+		<UserComponent userId={selectedUser?.ID || 0} />
+	</section>
 </section>
 
 <style lang="scss">

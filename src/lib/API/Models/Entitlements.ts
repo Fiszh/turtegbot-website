@@ -1,7 +1,14 @@
 import type { SimulationNodeDatum, SimulationLinkDatum } from 'd3-force';
 
 export type EntitlementKind =
-	'USER' | 'ROLE' | 'PERMISSION' | 'BADGE' | 'BUNDLE' | 'SPECIAL_EVENT' | 'PRODUCT' | string;
+	| 'USER'
+	| 'ROLE'
+	| 'PERMISSION'
+	| 'BADGE'
+	| 'BUNDLE'
+	| 'SPECIAL_EVENT'
+	| 'PRODUCT'
+	| string;
 
 export interface EntitlementGraphNodeDto {
 	id: string;
